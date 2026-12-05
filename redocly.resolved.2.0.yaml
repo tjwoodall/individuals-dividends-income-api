@@ -526,6 +526,7 @@ paths:
           schema: *ref_6
           required: false
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -1195,6 +1196,7 @@ paths:
           schema: *ref_6
           required: false
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -2267,6 +2269,7 @@ paths:
           schema: *ref_6
           required: false
       requestBody:
+        required: true
         content:
           application/json:
             schema:
