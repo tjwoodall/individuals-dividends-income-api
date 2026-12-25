@@ -72,7 +72,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: &ref_3
+          schema: &ref_6
             type: string
             example: TC663795B
           required: true
@@ -82,7 +82,7 @@ paths:
             The tax year the data applies to, for example, 2021-22. 
             The start year and end year must not span two tax years. The minimum tax year is 2021-22. No gaps are allowed, for example, 2020-22 is not valid.
             (The minimum tax year in Sandbox is 2019-20.)
-          schema: &ref_4
+          schema: &ref_7
             type: string
             example: 2021-22
           required: true
@@ -90,7 +90,7 @@ paths:
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: &ref_5
+          schema: &ref_8
             type: string
             enum:
               - application/vnd.hmrc.2.0+json
@@ -107,7 +107,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: &ref_6
+          schema: &ref_9
             type: string
           required: false
       responses:
@@ -129,7 +129,7 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: &ref_19
+              schema: &ref_1
                 type: string
                 example: Sun, 01 Jan 2023 23:59:59 GMT
               required: false
@@ -138,7 +138,7 @@ paths:
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: &ref_20
+              schema: &ref_2
                 type: string
                 example: Sun, 02 Jul 2023 23:59:59 GMT
               required: false
@@ -147,7 +147,7 @@ paths:
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: &ref_21
+              schema: &ref_3
                 type: string
                 example: https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individuals-dividends-income-api
               required: false
@@ -169,7 +169,7 @@ paths:
                     description: Financial details about foreign dividend income.
                     items:
                       type: object
-                      properties: &ref_7
+                      properties: &ref_10
                         countryCode:
                           type: string
                           description: A three-letter code that represents a country name. The value must in a ISO 3166-1 Alpha-3 format.
@@ -206,7 +206,7 @@ paths:
                           multipleOf: 0.01
                           minimum: 0
                           maximum: 99999999999.99
-                      required: &ref_8
+                      required: &ref_11
                         - countryCode
                         - taxableAmount
                   dividendIncomeReceivedWhilstAbroad:
@@ -214,7 +214,7 @@ paths:
                     description: Financial details about foreign dividend income received whilst abroad.
                     items:
                       type: object
-                      properties: &ref_9
+                      properties: &ref_12
                         countryCode:
                           type: string
                           description: A three-letter code that represents a country name. The value must in a ISO 3166-1 Alpha-3 format.
@@ -251,13 +251,13 @@ paths:
                           multipleOf: 0.01
                           minimum: 0
                           maximum: 99999999999.99
-                      required: &ref_10
+                      required: &ref_13
                         - countryCode
                         - taxableAmount
                   stockDividend:
                     type: object
                     description: Object that holds the key value for stock dividends income.
-                    properties: &ref_11
+                    properties: &ref_14
                       customerReference:
                         type: string
                         description: Customer-supplied reference to identify the stock dividends income. Must not be empty or contain only whitespace.
@@ -270,12 +270,12 @@ paths:
                         multipleOf: 0.01
                         minimum: 0
                         maximum: 99999999999.99
-                    required: &ref_12
+                    required: &ref_15
                       - grossAmount
                   redeemableShares:
                     type: object
                     description: Object that holds the key value for redeemable shares income.
-                    properties: &ref_13
+                    properties: &ref_16
                       customerReference:
                         type: string
                         description: Customer-supplied reference to identify the redeemable shares income. Must not be empty or contain only whitespace.
@@ -288,12 +288,12 @@ paths:
                         multipleOf: 0.01
                         minimum: 0
                         maximum: 99999999999.99
-                    required: &ref_14
+                    required: &ref_17
                       - grossAmount
                   bonusIssuesOfSecurities:
                     type: object
                     description: Object that holds the key value for bonus issues of securities income.
-                    properties: &ref_15
+                    properties: &ref_18
                       customerReference:
                         type: string
                         description: Customer-supplied reference to identify the bonus securities income. Must not be empty or contain only whitespace.
@@ -306,12 +306,12 @@ paths:
                         multipleOf: 0.01
                         minimum: 0
                         maximum: 99999999999.99
-                    required: &ref_16
+                    required: &ref_19
                       - grossAmount
                   closeCompanyLoansWrittenOff:
                     type: object
                     description: Container that holds the key value for close company loans written off income.
-                    properties: &ref_17
+                    properties: &ref_20
                       customerReference:
                         type: string
                         description: Customer-supplied reference to identify the close company loans written off income. Must not be empty or contain only whitespace.
@@ -324,7 +324,7 @@ paths:
                         multipleOf: 0.01
                         minimum: 0
                         maximum: 99999999999.99
-                    required: &ref_18
+                    required: &ref_21
                       - grossAmount
                 required:
                   - submittedOn
@@ -344,19 +344,40 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: &ref_1
+                properties: &ref_4
                   code:
                     description: The error code
                     type: string
                   message:
                     description: The error message
                     type: string
-                required: &ref_2
+                required: &ref_5
                   - code
               examples:
                 FORMAT_NINO:
@@ -397,13 +418,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -423,13 +465,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -447,13 +510,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -486,7 +570,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -494,13 +578,13 @@ paths:
             The tax year the data applies to, for example, 2021-22. 
             The start year and end year must not span two tax years. The minimum tax year is 2021-22. No gaps are allowed, for example, 2020-22 is not valid.
             (The minimum tax year in Sandbox is 2019-20.)
-          schema: *ref_4
+          schema: *ref_7
           required: true
         - name: Accept
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Content-Type
           in: header
@@ -523,7 +607,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       requestBody:
         required: true
@@ -540,35 +624,35 @@ paths:
                   description: Financial details about foreign dividend income.
                   items:
                     type: object
-                    properties: *ref_7
-                    required: *ref_8
+                    properties: *ref_10
+                    required: *ref_11
                 dividendIncomeReceivedWhilstAbroad:
                   type: array
                   description: Financial details about foreign dividend income received whilst abroad.
                   items:
                     type: object
-                    properties: *ref_9
-                    required: *ref_10
+                    properties: *ref_12
+                    required: *ref_13
                 stockDividend:
                   type: object
                   description: Object that holds the key value for stock dividends income.
-                  properties: *ref_11
-                  required: *ref_12
+                  properties: *ref_14
+                  required: *ref_15
                 redeemableShares:
                   type: object
                   description: Object that holds the key value for redeemable shares income.
-                  properties: *ref_13
-                  required: *ref_14
+                  properties: *ref_16
+                  required: *ref_17
                 bonusIssuesOfSecurities:
                   type: object
                   description: Object that holds the key value for bonus issues of securities income.
-                  properties: *ref_15
-                  required: *ref_16
+                  properties: *ref_18
+                  required: *ref_19
                 closeCompanyLoansWrittenOff:
                   type: object
                   description: Container that holds the key value for close company loans written off income.
-                  properties: *ref_17
-                  required: *ref_18
+                  properties: *ref_20
+                  required: *ref_21
             examples:
               full_amendment:
                 description: Full Dividends Income Amendment
@@ -591,21 +675,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
         '400':
           description: Bad request
@@ -618,13 +702,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -684,13 +789,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -708,13 +834,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -746,7 +893,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -754,13 +901,13 @@ paths:
             The tax year the data applies to, for example, 2021-22. 
             The start year and end year must not span two tax years. The minimum tax year is 2021-22. No gaps are allowed, for example, 2020-22 is not valid.
             (The minimum tax year in Sandbox is 2019-20.)
-          schema: *ref_4
+          schema: *ref_7
           required: true
         - name: Accept
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Authorization
           in: header
@@ -772,7 +919,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       responses:
         '204':
@@ -791,21 +938,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
         '400':
           description: Bad request
@@ -818,13 +965,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -857,13 +1025,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -881,13 +1070,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -903,13 +1113,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -940,7 +1171,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -955,7 +1186,7 @@ paths:
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Authorization
           in: header
@@ -967,7 +1198,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       responses:
         '200':
@@ -986,21 +1217,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
@@ -1043,13 +1274,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -1079,13 +1331,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -1103,13 +1376,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -1125,13 +1419,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -1162,7 +1477,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -1175,7 +1490,7 @@ paths:
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Content-Type
           in: header
@@ -1193,7 +1508,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       requestBody:
         required: true
@@ -1244,21 +1559,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
         '400':
           description: Bad request
@@ -1271,13 +1586,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -1316,13 +1652,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -1340,13 +1697,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -1362,13 +1740,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -1399,7 +1798,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -1412,7 +1811,7 @@ paths:
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Authorization
           in: header
@@ -1424,7 +1823,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       responses:
         '204':
@@ -1443,21 +1842,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
         '400':
           description: Bad request
@@ -1470,13 +1869,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -1509,13 +1929,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -1533,13 +1974,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -1555,13 +2017,34 @@ paths:
                 String, 36 characters.
               schema: *ref_0
               required: true
+            Deprecation:
+              name: Deprecation
+              in: header
+              description: |
+                The deprecation date/time for this endpoint.
+              schema: *ref_1
+              required: false
+            Sunset:
+              name: Sunset
+              in: header
+              description: |
+                The earliest date/time this endpoint will become unavailable after deprecation.
+              schema: *ref_2
+              required: false
+            Link:
+              name: Link
+              in: header
+              description: |
+                URL of the documentation for the API.
+              schema: *ref_3
+              required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -1594,7 +2077,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -1617,7 +2100,7 @@ paths:
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Authorization
           in: header
@@ -1629,7 +2112,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       responses:
         '200':
@@ -1648,21 +2131,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
@@ -1743,29 +2226,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -1805,29 +2288,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -1850,29 +2333,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -1893,29 +2376,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -1947,7 +2430,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -1965,7 +2448,7 @@ paths:
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Authorization
           in: header
@@ -1977,7 +2460,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       responses:
         '204':
@@ -1996,21 +2479,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
         '400':
           description: Bad request
@@ -2028,29 +2511,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -2088,29 +2571,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -2133,29 +2616,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -2176,29 +2659,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
@@ -2230,7 +2713,7 @@ paths:
           in: path
           description: |
             National Insurance number, in the format `AA999999A`
-          schema: *ref_3
+          schema: *ref_6
           required: true
         - name: taxYear
           in: path
@@ -2248,7 +2731,7 @@ paths:
           in: header
           description: |
             Specifies the response format and the version of the API to be used.
-          schema: *ref_5
+          schema: *ref_8
           required: true
         - name: Content-Type
           in: header
@@ -2266,7 +2749,7 @@ paths:
           in: header
           description: |
             Only in sandbox environment. See Test Data table for all header values.
-          schema: *ref_6
+          schema: *ref_9
           required: false
       requestBody:
         required: true
@@ -2349,21 +2832,21 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
         '400':
           description: Bad request
@@ -2381,29 +2864,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 FORMAT_NINO:
                   description: The format of the supplied NINO field is not valid.
@@ -2477,29 +2960,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 CLIENT_OR_AGENT_NOT_AUTHORISED:
                   description: |
@@ -2522,29 +3005,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 MATCHING_RESOURCE_NOT_FOUND:
                   description: The supplied income source could not be found.
@@ -2565,29 +3048,29 @@ paths:
               in: header
               description: |
                 The deprecation date/time for this endpoint.
-              schema: *ref_19
+              schema: *ref_1
               required: false
             Sunset:
               name: Sunset
               in: header
               description: |
                 The earliest date/time this endpoint will become unavailable after deprecation.
-              schema: *ref_20
+              schema: *ref_2
               required: false
             Link:
               name: Link
               in: header
               description: |
                 URL of the documentation for the API.
-              schema: *ref_21
+              schema: *ref_3
               required: false
           content:
             application/json:
               schema:
                 description: Error Response
                 type: object
-                properties: *ref_1
-                required: *ref_2
+                properties: *ref_4
+                required: *ref_5
               examples:
                 RULE_REQUEST_CANNOT_BE_FULFILLED:
                   description: The request cannot be fulfilled. More specific information is provided in the error message.
